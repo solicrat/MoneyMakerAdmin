@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMaker — аккаунт администратора</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">MoneyMaker</a>
+        <label class="theme-control" for="theme-toggle">
+            <input class="theme-toggle" id="theme-toggle" type="checkbox">
+
+            <span>Светлая тема</span>
+        </label>
+    </header>
+
+    <main class="account-content">
+        <a href="index.html">К списку учеников</a>
+        <h1>Аккаунт администратора</h1>
+        <div class="account-tabs">
+            <a href="#login">Войти</a>
+            <span class="muted">Вход в существующий аккаунт MoneyMaker</span>
+        </div>
+
+        <p class="page-status" id="status" role="status"></p>
+        <!-- Форма входа -->
+        <section class="card" id="login">
+            <h2>Вход</h2>
+            <form class="account-fields" id="login-form">
+                <div class="field">
+                    <label for="login-email">Электронная почта</label>
+                    <input id="login-email" type="email" autocomplete="email" placeholder="Введите почту" required>
+
+                </div>
+                <div class="field">
+                    <label for="login-password">Пароль</label>
+                    <input id="login-password" type="password" autocomplete="current-password"
+                        placeholder="Введите пароль" required>
+                </div>
+                <button class="button" type="submit" id="login-button">Войти</button>
+
+            </form>
+        </section>
+
+        <!-- Обработка ссылки восстановления пароля -->
+        <section class="card" id="recovery" hidden>
+            <h2>Новый пароль</h2>
+            <form class="account-fields" id="recovery-form">
+                <div class="field"><label for="new-password">Новый пароль</label><input id="new-password" type="password" minlength="8" autocomplete="new-password" required></div>
+                <div class="field"><label for="confirm-password">Повторите пароль</label><input id="confirm-password" type="password" minlength="8" autocomplete="new-password" required></div>
+                <button class="button" type="submit">Сохранить пароль</button>
+            </form>
+        </section>
+    </main>
+    <footer class="footer">MoneyMaker - Страница Администратора</footer>
+    <!-- Подключение авторизации -->
+    <script src="vendor/supabase.js"></script>
+    <script src="config.js"></script>
+    <script src="common.js"></script>
+    <script src="account.js"></script>
+</body>
+
+</html>

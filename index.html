@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMaker — админка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Верхняя панель и навигация -->
+    <header class="topbar">
+        <div class="brand">MoneyMaker</div>
+        <div class="topbar-actions">
+            <label class="theme-control" for="theme-toggle">
+                <input class="theme-toggle" id="theme-toggle" type="checkbox">
+                <span>Светлая тема</span>
+            </label>
+            <span class="admin-name" id="admin-identity"></span>
+            <button type="button" class="button button-secondary" id="logout" hidden>Выйти</button>
+        </div>
+    </header>
+
+    <p id="status" class="page-status" role="status">Проверка доступа…</p>
+    <div class="layout" id="dashboard" hidden>
+        <nav class="sidebar" aria-label="Разделы админки">
+            <a class="menu-link" href="#students">Ученики</a>
+            <a class="menu-link" href="#profile">Профиль</a>
+            <a class="menu-link" href="#learning">Обучение</a>
+            <a class="menu-link" href="#portfolio">Портфель</a>
+            <a class="menu-link" href="#audit">Аудит</a>
+            <a class="menu-link" href="#news">Новости</a>
+        </nav>
+
+        <main class="content">
+            <h1>Управление учениками</h1>
+            <p class="muted" id="refresh-info"></p>
+
+            <section class="card" id="students">
+                <h2>Ученики</h2>
+                <div class="actions">
+                    <input id="student-search" type="search" placeholder="Поиск по имени или нику" aria-label="Поиск учеников">
+                    <button class="button button-secondary" id="refresh" type="button">Обновить</button>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Имя</th>
+                                <th scope="col">Никнейм</th>
+                                <th scope="col">Прогресс</th>
+                                <th scope="col">Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-rows"></tbody>
+                    </table>
+                </div>
+                <div class="actions pagination"><button id="prev-page" class="button button-secondary" type="button">Назад</button><span id="page-number"></span><button id="next-page" class="button button-secondary" type="button">Далее</button></div>
+            </section>
+
+            <!-- Динамическая карточка выбранного ученика -->
+            <section class="card" id="profile" hidden>
+                <h2 id="profile-title">Профиль</h2>
+                <div class="profile-heading">
+                    <span class="avatar" id="avatar" aria-hidden="true"></span>
+                    <div>
+                        <strong id="profile-name"></strong>
+                        <p class="muted compact" id="profile-role"></p>
+                    </div>
+                </div>
+                <dl class="details-grid">
+                    <div>
+                        <dt>ID пользователя</dt>
+                        <dd id="user-id">—</dd>
+                    </div>
+                    <div>
+                        <dt>Электронная почта</dt>
+                        <dd id="user-email">—</dd>
+                    </div>
+                    <div>
+                        <dt>Подтверждение почты</dt>
+                        <dd id="email-confirmed">—</dd>
+                    </div>
+                    <div>
+                        <dt>Дата регистрации</dt>
+                        <dd id="created-at">—</dd>
+                    </div>
+                    <div>
+                        <dt>Последний вход</dt>
+                        <dd id="last-login">—</dd>
+                    </div>
+                    <div>
+                        <dt>Пароль</dt>
+                        <dd>Недоступен для просмотра</dd>
+                    </div>
+                    <div>
+                        <dt>Конфиденциальность</dt>
+                        <dd id="privacy-status">—</dd>
+                    </div>
+                </dl>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="first-name">Имя</label>
+                        <input id="first-name" type="text" maxlength="60">
+                    </div>
+                    <div class="field">
+                        <label for="last-name">Фамилия</label>
+                        <input id="last-name" type="text" maxlength="60">
+                    </div>
+                    <div class="field"><label for="username">Никнейм</label><input id="username" type="text" maxlength="36"></div>
+                    <div class="field field-wide">
+                        <label for="bio">Описание</label>
+                        <textarea id="bio" rows="3" maxlength="500"></textarea>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="button" id="save-profile" type="button">Сохранить</button>
+                    <button class="button button-secondary" id="reset-password" type="button">Отправить письмо для сброса пароля</button>
+                </div>
+            </section>
+
+            <section class="card" id="learning" hidden>
+                <h2>Обучение</h2>
+                <p class="muted" id="progress-label"></p>
+                <progress id="progress" value="0" max="10" aria-label="Прогресс обучения">0 из 10</progress>
+                <ul class="lessons" id="lesson-rows"></ul>
+            </section>
+
+            <section class="card" id="portfolio" hidden>
+                <h2>Портфель и активность</h2>
+                <dl class="details-grid">
+                    <div>
+                        <dt>Избранное</dt>
+                        <dd id="favorites">—</dd>
+                    </div>
+                    <div>
+                        <dt>Заметки</dt>
+                        <dd id="notes">—</dd>
+                    </div>
+                    <div>
+                        <dt>Учебные сессии</dt>
+                        <dd id="sessions">—</dd>
+                    </div>
+                    <div>
+                        <dt>Учебных сделок</dt>
+                        <dd id="fills-count">—</dd>
+                    </div>
+                </dl>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Актив</th>
+                                <th scope="col">Операция</th>
+                                <th scope="col">Количество</th>
+                                <th scope="col">Цена</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fill-rows"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card" id="audit" hidden>
+                <h2 id="audit-title">Аудит действий</h2>
+                <p class="muted">События авторизации и изменения профиля, обучения, избранного и сделок.</p>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Время</th>
+                                <th scope="col">Кто</th>
+                                <th scope="col">Действие</th>
+                                <th scope="col">Результат</th>
+                            </tr>
+                        </thead>
+                        <tbody id="audit-rows"></tbody>
+                    </table>
+                </div>
+            </section>
+            <!-- Редактор общих новостей приложения -->
+            <section class="card" id="news">
+                <h2>Новости MoneyMaker</h2>
+                <div class="actions">
+                    <button class="button" type="button" id="new-news">Новая новость</button>
+                    <button class="button button-secondary" type="button" id="refresh-news">Обновить</button>
+                </div>
+                <div class="table-scroll">
+                    <table><thead><tr><th>Заголовок</th><th>Статус</th><th>Публикация</th><th>Действие</th></tr></thead><tbody id="news-rows"></tbody></table>
+                </div>
+                <form id="news-form" hidden>
+                    <h2 id="news-editor-title">Новая новость</h2>
+                    <div class="form-grid">
+                        <div class="field field-wide"><label for="news-title">Заголовок</label><input id="news-title" maxlength="250" required></div>
+                        <div class="field field-wide"><label for="news-summary">Краткое описание</label><textarea id="news-summary" rows="2"></textarea></div>
+                        <div class="field field-wide"><label for="news-body">Текст статьи</label><textarea id="news-body" rows="6" required></textarea></div>
+                        <div class="field"><label for="news-source">Источник</label><input id="news-source" value="MoneyMaker"></div>
+                        <div class="field"><label for="news-ticker">Актив (необязательно)</label><select id="news-ticker"><option value="">Общая новость</option></select></div>
+                        <div class="field"><label for="news-url">Ссылка HTTPS</label><input id="news-url" type="url"></div>
+                        <div class="field"><label for="news-date">Время публикации (пусто — черновик)</label><input id="news-date" type="datetime-local"></div>
+                    </div>
+                    <div class="actions"><button class="button" type="submit">Сохранить</button><button class="button button-secondary" type="button" id="publish-now">Опубликовать сейчас</button><button class="button button-secondary" type="button" id="cancel-news">Отмена</button></div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">MoneyMaker · Панель администратора</footer>
+    <!-- Подключение Supabase и логики админки -->
+    <script src="vendor/supabase.js"></script>
+    <script src="config.js"></script>
+    <script src="catalog.js"></script>
+    <script src="common.js"></script>
+    <script src="admin.js"></script>
+    <script src="news.js"></script>
+</body>
+</html>
